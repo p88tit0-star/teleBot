@@ -1,4 +1,5 @@
 import io
+import os
 import logging
 from telegram import Update
 from telegram.ext import Application, CommandHandler, MessageHandler, filters, ContextTypes
@@ -73,10 +74,12 @@ class ProductBot:
         logger.info("Bot started in automatic mode...")
         application.run_polling()
 
+
 if __name__ == "__main__":
-    import sys
-    if len(sys.argv) < 2:
-        print("Usage: python bot.py YOUR_TELEGRAM_TOKEN")
+    # سيقوم Koyeb بقراءة التوكن من الإعدادات التي سنضبطها لاحقاً
+    token = os.getenv("BOT_TOKEN") 
+    if not token:
+        print("Error: BOT_TOKEN variable is not set!")
     else:
-        bot = ProductBot(sys.argv[1])
+        bot = ProductBot(token)
         bot.run()
